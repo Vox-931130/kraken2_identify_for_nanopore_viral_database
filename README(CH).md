@@ -1,7 +1,7 @@
 ```markdown
 # Nanopore 病毒檢測自動化 Workflow（Kraken2 分類管線）
 
-一套針對 **Oxford Nanopore 長讀長定序資料** 的自動化病毒檢測流程，透過 `main_3.sh`（或專案中的主控腳本）串聯 `06_Code/` 模組，完成原始讀長品管、長讀長過濾與修剪、清洗後品管、Kraken2 病毒分類，以及版本與樣本路徑清單彙整[cite: 10]。
+一套針對 **Oxford Nanopore 長讀長定序資料** 的自動化病毒檢測流程，透過 `main.sh`（或專案中的主控腳本）串聯 `06_Code/` 模組，完成原始讀長品管、長讀長過濾與修剪、清洗後品管、Kraken2 病毒分類，以及版本與樣本路徑清單彙整。
 
 ---
 
@@ -27,8 +27,8 @@
     ├── check_env.sh                      # 環境與資料庫檢查腳本
     ├── qc_analysis.sh                    # 長讀長品質分析腳本
     ├── clean_data.sh                     # 長讀長過濾與修剪腳本
-    └── kraken2.sh                        # Kraken2 病毒分類腳本
-
+    ├── kraken2.sh                        # Kraken2 病毒分類腳本
+    └── main.sh                           # 主要執行腳本
 ```
 
 
@@ -58,7 +58,7 @@
 
 3. **執行流程**
 ```bash
-bash 06_Code/main_3.sh
+bash 06_Code/main.sh
 
 ```
 
@@ -81,16 +81,6 @@ bash 06_Code/main_3.sh
 * 執行 `kraken2.sh` 進行病毒分類（輸出至 `04_Kraken2_result/<樣本>_report.txt`）。
 * 將樣本資訊與輸出路徑寫入 `sample_inventory.txt`。
 
-
-
-
-
----
-
-## 注意事項
-
-* **路徑與目錄一致性**：主控腳本透過 `BASH_SOURCE[0]` 推導專案根目錄，並建立 `01_` 至 `06_` 對應資料夾；跨電腦執行時請維持目錄架構與子腳本完整，並確保 `DB_VIRAL` 與工具路徑在目標機器上可用。
-* **上傳 GitHub**：請避免將大型定序原始檔、清洗後讀長、Kraken2 資料庫或龐大執行日誌上傳至 GitHub，建議僅保留程式碼與說明文件。
 
 
 
